@@ -43,7 +43,9 @@ aside{background:var(--night);color:#f5f2ff;display:flex;flex-direction:column;m
 .group-owner{display:flex;align-items:center;gap:8px;color:#e7e2ef;font-size:.87rem;font-weight:600}
 .owner-mark{width:8px;height:8px;border-radius:3px;background:#bfa2f7;transform:rotate(45deg)}
 .second .owner-mark{background:#96d9c2}
-.profile-item{display:block;margin:7px 0 0 3px;border-left:1px solid #544b63;padding-left:15px;overflow-wrap:anywhere;color:#eee8f6;font-size:.86rem}
+.profile-item{display:flex;align-items:center;gap:6px;text-align:left;width:100%;margin-top:4px;border-left:2px solid #544b63;border-radius:0 7px 7px 0;padding:6px 8px 6px 12px;overflow-wrap:anywhere;color:#eee8f6;font-size:.86rem}
+.profile-item:hover{background:#383344}
+.profile-item[aria-current="page"]{background:#413951;border-color:#c6acff;font-weight:640}
 .profile-item small,.no-profile{display:block;color:#b9b2c8;font-size:.78rem}
 .no-profile{margin:4px 0 0 16px}
 .profile-item small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
@@ -59,7 +61,7 @@ aside{background:var(--night);color:#f5f2ff;display:flex;flex-direction:column;m
 .userbar .square,.brand .square{color:#e5dfee;border-color:#484254}
 .userbar .square:hover,.brand .square:hover{background:#373241}
 
-main{min-width:0;min-height:0;display:flex;flex-direction:column}
+main{--chat-inset:clamp(12px,1.5vw,24px);min-width:0;min-height:0;display:flex;flex-direction:column}
 .mast{min-height:54px;flex:none;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px clamp(12px,3vw,44px);background:#fff}
 .mast h1{font-size:1rem;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .status{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;background:#f0eef4;color:#645e71;border-radius:30px;padding:5px 11px;white-space:nowrap}
@@ -71,7 +73,7 @@ main{min-width:0;min-height:0;display:flex;flex-direction:column}
 .room-icon{width:31px;height:31px;border-radius:9px;background:#ece6fb;color:#65508e;display:grid;place-items:center;flex:none}
 .notice{background:#fff1ea;color:#823f2d;padding:10px clamp(18px,3.3vw,56px);font-size:.9rem;overflow-wrap:anywhere}
 .stream{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
-.thread{max-width:none;margin:0;padding:20px clamp(16px,2.5vw,40px);min-height:100%}
+.thread{max-width:none;margin:0;padding:20px var(--chat-inset);min-height:100%}
 .thread:has(.empty){display:grid;place-items:center}
 .empty{max-width:350px;text-align:center;padding:28px 8px;color:var(--muted);font-size:.93rem}
 .empty h2{font-size:1.32rem;letter-spacing:-.03em;color:var(--ink);margin:12px 0 5px}
@@ -86,7 +88,7 @@ main{min-width:0;min-height:0;display:flex;flex-direction:column}
 .message.mine{flex-direction:row-reverse}
 .message .avatar{height:31px;width:31px;border-radius:10px;font-size:.73rem}
 .avatar.mint{background:#d2eadf;color:#38674e}
-.msg-body{min-width:0;max-width:min(94%,1250px)}
+.msg-body{min-width:0;max-width:min(94%,calc(100% - 40px))}
 .meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.78rem;margin-bottom:4px;color:var(--muted)}
 .mine .meta{justify-content:flex-end}
 .meta strong{color:#4d475b}
@@ -94,7 +96,7 @@ main{min-width:0;min-height:0;display:flex;flex-direction:column}
 .bubble{width:fit-content;padding:10px 14px;background:white;border:1px solid var(--line);border-radius:0 13px 13px;font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .mine .bubble{margin-left:auto;background:#eee9fc;border-color:#ded5f5;border-radius:13px 0 13px 13px}
 .bubble.deleted{font-style:italic;color:var(--muted)}
-.bubble .media{display:block;width:min(640px,100%);max-height:420px;border:0;border-radius:8px;background:#211f30}
+.bubble .media{display:block;max-width:100%;width:min(640px,100%);max-height:420px;border:0;border-radius:8px;background:#211f30}
 .bubble iframe.media{width:min(720px,80vw);height:auto;aspect-ratio:16/9}
 .bubble video.media{width:min(720px,80vw)}
 .image-button{display:block;max-width:100%;padding:0;cursor:zoom-in}
@@ -115,7 +117,7 @@ main{min-width:0;min-height:0;display:flex;flex-direction:column}
 .empty button{margin-top:12px}
 a{color:#5940af;text-underline-offset:3px}
 
-.compose-wrap{padding:12px clamp(16px,3.3vw,56px) 18px;background:var(--paper)}
+.compose-wrap{padding:12px var(--chat-inset) 18px;background:var(--paper)}
 .composer{border:1px solid #d8d4e2;border-radius:16px;background:white;padding:14px 16px 12px;max-width:none;margin:0;box-shadow:0 3px 14px #26203506}
 .composer:focus-within{border-color:#af9ddc}
 .composer textarea{border:0;resize:none;width:100%;height:40px;outline:none;font-size:1rem;color:var(--ink);background:transparent}
@@ -131,6 +133,7 @@ a{color:#5940af;text-underline-offset:3px}
 .secondary,.download{border:1px solid var(--line);background:white}
 .secondary:hover,.download:hover{background:#f2eff7}
 .hint{max-width:none;margin:6px 0 0;text-align:right;font-size:.75rem;color:var(--muted)}
+.project-hint{font-size:.78rem;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
 .readonly{text-align:center;color:var(--muted);padding:15px;border:1px dashed var(--line);border-radius:12px}
 
 dialog{color:var(--ink);width:min(470px,calc(100% - 28px));border:1px solid #dad5e5;border-radius:20px;padding:0;max-height:calc(100dvh - 30px);box-shadow:0 20px 100px #20182c38}
@@ -174,9 +177,8 @@ aside{position:fixed;inset:0 auto 0 0;width:min(300px,85vw);z-index:4;visibility
 .compose-wrap{padding-bottom:max(10px,env(safe-area-inset-bottom))}
 .hint{display:none}
 .dialog-inner{padding:20px}
-.thread{padding:14px}
+.thread{padding-block:14px}
 .composer{padding:11px}
-.msg-body{max-width:85%}
 }
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}
@@ -205,7 +207,7 @@ aside{position:fixed;inset:0 auto 0 0;width:min(300px,85vw);z-index:4;visibility
 <aside id="sidebar" aria-label="Navigasi ruang kerja">
 <div class="brand"><span class="logo" data-icon="logo"></span><span class="word">Nexus Lab<small>Muse Talk</small></span><button id="closeSide" class="square mobile" aria-label="Tutup navigasi" data-icon="x"></button></div>
 <div class="side-scroll"><h2 class="side-title">Ruangan</h2><nav id="rooms" class="nav" aria-label="Ruangan"></nav>
-<section class="side-block"><h2 class="side-title">Profil proyek</h2><div id="profiles"></div></section>
+<section class="side-block"><h2 class="side-title">Profil proyek</h2><nav id="profiles" aria-label="Profil proyek"></nav></section>
 <section class="side-block"><h2 class="side-title">Koleksi</h2><button id="openSkills" class="skill-nav"><span data-icon="box"></span>Daftar Skill<span id="skillCount" class="count">0</span></button><button class="skill-nav" type="button" data-help>Petunjuk</button></section></div>
 <div class="userbar"><span id="userAvatar" class="avatar">YM</span><div class="user-text"><b id="userName">Yang Mulia</b><small id="userRole">Pemilik ruang kerja</small></div><button id="openSettings" class="square" data-icon="settings" aria-label="Pengaturan" title="Pengaturan"></button></div>
 </aside>
@@ -215,7 +217,7 @@ aside{position:fixed;inset:0 auto 0 0;width:min(300px,85vw);z-index:4;visibility
 <div class="stream" id="stream" tabindex="0" role="region" aria-label="Riwayat percakapan"><div class="thread" id="thread"></div></div>
 <div class="compose-wrap"><form class="composer" id="composer"><div class="attachment" id="attachment" hidden><img id="thumbnail" alt="Pratinjau lampiran"><span id="fileName"></span><button class="square" id="removeImage" type="button" aria-label="Batalkan lampiran" title="Batalkan lampiran" data-icon="x"></button></div>
 <p id="mediaError" class="form-error" role="alert" hidden></p>
-<label class="sr" for="draft">Isi pesan</label><textarea id="draft" placeholder="Tulis pesan ke Grup…" rows="2"></textarea><div class="compose-actions"><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><button class="square attach-button" id="attachImage" type="button" aria-label="Lampirkan gambar" title="Lampirkan gambar" data-icon="attach"></button><div class="select-wrap"><span data-icon="tag"></span><select id="targetProfile" aria-label="Kirim ke profil"><option value="">Kirim ke profil</option></select></div><button class="primary" id="send" type="submit">Kirim<span data-icon="send"></span></button></div></form><p class="hint" id="hint"><button type="button" class="guide-link" data-help>Petunjuk</button></p><p id="readonly" class="readonly" hidden></p></div>
+<label class="sr" for="draft">Isi pesan</label><textarea id="draft" placeholder="Tulis pesan ke Grup…" rows="2"></textarea><div class="compose-actions"><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><button class="square attach-button" id="attachImage" type="button" aria-label="Lampirkan gambar" title="Lampirkan gambar" data-icon="attach"></button><div class="select-wrap"><span data-icon="tag"></span><select id="targetProfile" aria-label="Kirim ke profil"><option value="">Kirim ke profil</option></select></div><button class="primary" id="send" type="submit">Kirim<span data-icon="send"></span></button></div><p class="project-hint" id="projectHint" hidden></p></form><p class="hint" id="hint"><button type="button" class="guide-link" data-help>Petunjuk</button></p><p id="readonly" class="readonly" hidden></p></div>
 </main></div>
 <dialog id="settings" aria-labelledby="settingsTitle"><button class="square close" data-dismiss="settings" aria-label="Tutup pengaturan" data-icon="x"></button>
 <div class="dialog-inner"><h2 id="settingsTitle">Sambungkan ruang kerja</h2><button class="guide-link" type="button" data-help>Petunjuk</button>
@@ -225,7 +227,7 @@ aside{position:fixed;inset:0 auto 0 0;width:min(300px,85vw);z-index:4;visibility
 <dialog class="skill-dialog" id="skillsDialog" aria-labelledby="skillsTitle"><button class="square close" data-dismiss="skillsDialog" aria-label="Tutup daftar skill" data-icon="x"></button><div class="dialog-inner"><h2 id="skillsTitle">Daftar Skill</h2><p class="intro">Koleksi paket skill di ruang kerja ini.</p><div class="skill-list" id="skillList"></div><details class="skill-form" id="addSkill"><summary>Tambah skill</summary><form id="skillForm"><div class="two"><label class="field">Nama skill<input id="skillName" required></label><label class="field">Versi<input id="version" required placeholder="1.0.0"></label></div><label class="field">URL unduhan<input id="skillUrl" type="url" required spellcheck="false"></label><label class="field">Deskripsi<textarea id="description" required rows="2"></textarea></label><p id="skillError" class="form-error" role="alert"></p><div class="form-foot"><button class="primary" id="saveSkill">Tambah dan umumkan</button></div></form></details><p class="muted" id="skillFeedback" role="status"></p></div></dialog>
 <dialog id="help" aria-labelledby="helpTitle"><button class="square close" data-dismiss="help" aria-label="Tutup petunjuk" data-icon="x"></button><div class="dialog-inner"><h2 id="helpTitle">Petunjuk</h2>
 <h3>Sambungan dan akun</h3><p>Di Pengaturan, isi nama pengirim, URL proyek Supabase, dan anon key. Pengaturan tersimpan di browser ini. Gunakan proyek yang sama dengan anggota ruang kerja.</p>
-<h3>Ruangan dan profil</h3><ul id="roomGuide"></ul><p>Pilih profil di bawah kolom pesan untuk menandai tujuan kiriman.</p>
+<h3>Ruangan dan profil</h3><ul id="roomGuide"></ul><p>Pilih profil di bawah kolom pesan untuk menandai tujuan kiriman. Buka proyek di sidebar untuk membaca progres lintas ruangan dan mengirim pesan berlabel proyek itu ke Grup.</p>
 <h3>Pesan dan lampiran</h3><p>Tekan Enter untuk mengirim atau Shift+Enter untuk baris baru. Pilih tombol lampiran, seret gambar ke kolom pesan, atau tempel dari clipboard. Kirim satu PNG, JPEG, WebP, atau GIF hingga 10 MB, dengan keterangan jika perlu.</p>
 <h3>Daftar Skill</h3><p>Buka Daftar Skill untuk mengunduh paket atau menambah skill dan mengumumkannya di Transfer Skill.</p>
 <h3>Mengapa gambar gagal dikirim?</h3><p>Periksa sambungan dan ukuran gambar. Pemilik proyek dapat memeriksa apakah bucket muse-talk-media tersedia, dapat dibaca publik, dan mengizinkan unggahan.</p></div></dialog>
@@ -261,7 +263,7 @@ function normalizeSettings(data) {
 }
 let config = null;
 try { config = normalizeSettings(stored(settingsKey,null)); } catch { /* Pengaturan pertama kali. */ }
-let room = 'umum', doc = null, known = [], seen = {}, drafts = new Map();
+let room = 'umum', project = null, doc = null, known = [], seen = {}, drafts = new Map();
 let busy = false, pollToken = null, generation = 0;
 let threadSignature = null, profileSignature = null, skillSignature = null;
 let renderedCount=0, lastDay='';
@@ -350,7 +352,9 @@ function status(text, cls='') { $('status').textContent=text; $('status').classN
 function statusError(err) { status('Error','bad'); notice(err.message); }
 
 const imageExtensions=new Map([['image/png','png'],['image/jpeg','jpg'],['image/webp','webp'],['image/gif','gif']]);
-function roomDraft(target=room) {
+function projectKey(p) { return JSON.stringify([p.owner,p.name]); }
+function viewKey() { return project ? projectKey(project) : room; }
+function viewDraft(target=viewKey()) {
   if (!drafts.has(target)) drafts.set(target,{});
   return drafts.get(target);
 }
@@ -362,7 +366,7 @@ function clearAttachment(draft) {
   delete draft.error;
 }
 function renderAttachment() {
-  const {attachment,error}=roomDraft();
+  const {attachment,error}=viewDraft();
   $('attachment').hidden=!attachment;
   if (attachment) {
     $('thumbnail').src=attachment.preview;
@@ -373,7 +377,7 @@ function renderAttachment() {
 }
 function selectImage(files) {
   if (busy || !doc || readOnlyReason() || !files.length) return;
-  const draft=roomDraft(), file=files[0];
+  const draft=viewDraft(), file=files[0];
   if (files.length!==1) draft.error='Pilih satu gambar untuk setiap pesan.';
   else if (!imageExtensions.has(file.type)) draft.error='Pilih gambar PNG, JPEG, WebP, atau GIF.';
   else if (file.size>10*1024*1024) draft.error='Gambar terlalu besar. Pilih gambar berukuran maksimal 10 MB.';
@@ -503,21 +507,34 @@ async function writeAction(cfg, action, observed) {
 function atBottom() { const el=$('stream'); return el.scrollHeight-el.scrollTop-el.clientHeight < 48; }
 function markSeen() {
   if (!doc || document.hidden || !atBottom() || document.querySelector('dialog[open]') || document.body.classList.contains('drawer')) return;
-  const last = doc.messages.reduce((max,m)=>m.room===room?Math.max(max,Number(m.id)||0):max,0);
-  if (last <= (seen[room] || 0)) return;
-  seen[room]=last;
+  const key=project ? projectSeenKey(project.name) : room;
+  const last=doc.messages.reduce((max,m)=>inView(m)?Math.max(max,Number(m.id)||0):max,0);
+  if (last <= (seen[key] || 0)) return;
+  seen[key]=last;
   try { localStorage.setItem(seenKey(),JSON.stringify(seen)); } catch { /* Tetap ingat posisi baca selama sesi ini. */ }
   renderBadges();
 }
+function projectSeenKey(name) { return 'profile:'+name; }
+function setNavState(button,count,active) {
+  const badge=button.lastElementChild;
+  badge.hidden=!count; badge.textContent=count; badge.setAttribute('aria-label',count+' pesan belum dibaca');
+  if(active) button.setAttribute('aria-current','page'); else button.removeAttribute('aria-current');
+}
 function renderBadges() {
-  const counts = {};
+  const counts=new Map();
   for (const m of doc?.messages ?? []) {
-    if (m.from!==config?.name && m.id>(seen[m.room] || 0)) counts[m.room]=(counts[m.room] || 0)+1;
+    if (m.from===config?.name || !canReadRoom(m.room) || m.id<=(seen[m.room] || 0)) continue;
+    const key=m.profile && projectSeenKey(m.profile);
+    if (key && m.id<=(seen[key] || 0)) continue;
+    counts.set(m.room,(counts.get(m.room) || 0)+1);
+    if (key) counts.set(key,(counts.get(key) || 0)+1);
   }
   for (const button of $('rooms').children) {
-    const n=counts[button.dataset.room] || 0, badge=button.lastElementChild;
-    badge.hidden=!n; badge.textContent=n; badge.setAttribute('aria-label',n+' pesan belum dibaca');
-    if(button.dataset.room===room) button.setAttribute('aria-current','page'); else button.removeAttribute('aria-current');
+    const key=button.dataset.room;
+    setNavState(button,counts.get(key) || 0,!project && key===room);
+  }
+  for (const button of $('profiles').querySelectorAll('button')) {
+    setNavState(button,counts.get(projectSeenKey(button.dataset.name)) || 0,button.dataset.key===viewKey());
   }
 }
 function renderProfiles() {
@@ -535,7 +552,10 @@ function renderProfiles() {
     const options=elem('optgroup'); options.label=owner || 'Tanpa pemilik';
     const entries=profiles.filter(p=>p.owner===owner);
     for(const p of entries) {
-      const item=elem('div','profile-item',p.name); item.append(elem('small','',p.description)); group.append(item);
+      const item=elem('button','profile-item'), label=elem('span','',p.name);
+      item.type='button'; item.dataset.name=p.name; item.dataset.key=projectKey(p);
+      if (p.description) label.append(elem('small','',p.description));
+      item.append(label,elem('span','count')); item.onclick=()=>switchView('umum',p); group.append(item);
       options.append(new Option(p.name,p.name));
     }
     if(!entries.length) group.append(elem('small','no-profile','Belum ada profil'));
@@ -563,19 +583,34 @@ function renderSkills() {
   }
   $('skillList').replaceChildren(list);
 }
+function canReadRoom(key) {
+  return Object.hasOwn(rooms,key) && (!key.startsWith('personal-') ||
+    !museNames.includes(config?.name) || config.name===rooms[key].to);
+}
+function inView(m) {
+  return canReadRoom(m.room) && (project ? m.profile===project.name : m.room===room);
+}
 function readOnlyReason() {
   if (room==='diskusi' && !museNames.includes(config?.name)) return 'Hanya-baca · Ruangan ini untuk diskusi antara kedua Muse.';
-  if (room.startsWith('personal-') && museNames.includes(config?.name) && config.name!==rooms[room].to) return 'Ruangan pribadi ini hanya tersedia bagi pesertanya.';
+  if (!canReadRoom(room)) return 'Ruangan pribadi ini hanya tersedia bagi pesertanya.';
   return '';
 }
 function renderThread(forceBottom=false) {
-  const hiddenPersonal=room.startsWith('personal-') && Boolean(readOnlyReason());
-  const messages=hiddenPersonal?[]:(doc?.messages ?? []).filter(m=>m.room===room);
-  const signature=JSON.stringify([room,config?.name,Boolean(doc),messages]);
+  const hiddenPersonal=!canReadRoom(room);
+  const messages=(doc?.messages ?? []).filter(inView);
+  if (project) {
+    const time=m=>{
+      const timestamp=new Date(m.ts).getTime();
+      return Number.isFinite(timestamp) ? timestamp : Infinity;
+    };
+    messages.sort((a,b)=>time(a)-time(b) || a.id-b.id);
+  }
+  const view=viewKey();
+  const signature=JSON.stringify([view,config?.name,Boolean(doc),messages]);
   if(threadSignature===signature && !forceBottom) return;
   // Biarkan pemutar yang sedang digunakan tetap terpasang ketika pesan baru masuk.
   const appendOnly=renderedCount>0 && messages.length>renderedCount &&
-    threadSignature===JSON.stringify([room,config?.name,Boolean(doc),messages.slice(0,renderedCount)]);
+    threadSignature===JSON.stringify([view,config?.name,Boolean(doc),messages.slice(0,renderedCount)]);
   threadSignature=signature;
   const follow=forceBottom || atBottom(), scroll=$('stream').scrollTop;
   const list=new DocumentFragment();
@@ -583,7 +618,11 @@ function renderThread(forceBottom=false) {
     const block=elem('section','empty'), art=elem('div','empty-art'); art.setAttribute('aria-hidden','true');
     art.append(elem('i','bubble-shape back'),elem('i','bubble-shape'));
     block.append(art,elem('h2','',hiddenPersonal?'Ruangan pribadi':doc?'Belum ada pesan':'Ruang percakapan'));
-    block.append(elem('p','',hiddenPersonal?readOnlyReason():doc?'Pesan di ruangan ini akan muncul di sini.':'Hubungkan Supabase melalui Pengaturan untuk melihat pesan.'));
+    let description='Pesan di ruangan ini akan muncul di sini.';
+    if (!doc) description='Hubungkan Supabase melalui Pengaturan untuk melihat pesan.';
+    else if (hiddenPersonal) description=readOnlyReason();
+    else if (project) description='Progres berlabel '+project.name+' akan tampil di sini.';
+    block.append(elem('p','',description));
     if (!doc || !readOnlyReason()) {
       const action=elem('button','secondary',doc?'Tulis pesan':'Pengaturan');
       action.type='button'; action.onclick=doc?()=>$('draft').focus():openSettings;
@@ -598,7 +637,10 @@ function renderThread(forceBottom=false) {
     const mine=m.from===config?.name, article=elem('article','message'+(mine?' mine':''));
     const meta=elem('div','meta'), time=elem('time','',valid?timeFormat.format(date)+' WIB':'');
     if (valid) time.dateTime=date.toISOString();
-    meta.append(elem('strong','',m.from)); if(m.profile) meta.append(elem('span','pill',m.profile)); meta.append(time);
+    meta.append(elem('strong','',m.from));
+    if (m.profile) meta.append(elem('span','pill',m.profile));
+    if (project) meta.append(elem('span','pill',rooms[m.room].label));
+    meta.append(time);
     const bubble=elem('div','bubble'+(m.deleted?' deleted':''));
     if (m.deleted) bubble.append('[pesan ditarik]');
     else {
@@ -621,28 +663,36 @@ function renderThread(forceBottom=false) {
 function updateControls() {
   const reason=readOnlyReason();
   $('composer').hidden=Boolean(reason); $('hint').hidden=Boolean(reason); $('readonly').hidden=!reason; $('readonly').textContent=reason;
-  $('send').disabled=Boolean(busy || !doc || reason || (!$('draft').value.trim() && !roomDraft().attachment));
+  $('send').disabled=Boolean(busy || !doc || reason || (!$('draft').value.trim() && !viewDraft().attachment));
   $('send').firstChild.textContent=busy==='chat'?'Mengirim…':'Kirim';
   $('attachImage').disabled=Boolean(busy || !doc || reason);
   $('removeImage').disabled=Boolean(busy);
   $('saveSkill').disabled=busy || !doc;
   $('openSettings').disabled=busy;
   $('draft').readOnly=busy;
-  $('targetProfile').disabled=busy;
+  $('targetProfile').disabled=Boolean(project || busy);
 }
 function showRoom(forceBottom=false) {
   const info=rooms[room];
-  $('roomName').textContent=info.label; $('roomIcon').replaceChildren(icon(info.icon));
+  $('roomName').textContent=project ? project.name+' · '+(project.owner || 'Tanpa pemilik') : info.label;
+  $('roomName').title=$('roomName').textContent;
+  $('roomIcon').replaceChildren(icon(project?'tag':info.icon));
+  $('projectHint').hidden=!project;
+  $('projectHint').textContent=project?'Balasan berlabel proyek ini hanya dijawab oleh '+(project.owner || 'Muse pemilik proyek')+'.':'';
   $('draft').placeholder='Tulis pesan ke '+info.label+'…';
   const name=config?.name || 'Yang Mulia';
   $('userAvatar').textContent=initials(name); $('userName').textContent=name;
   $('userRole').textContent=museNames.includes(name)?'Muse':'Pemilik ruang kerja';
-  renderProfiles();renderSkills();renderThread(forceBottom);renderBadges();updateControls();
+  renderProfiles();
+  if (project) $('targetProfile').value=project.name;
+  renderSkills();renderThread(forceBottom);renderBadges();updateControls();
 }
 function accept(value) {
   known=unionMessages(known,value.messages);
   doc={...value,messages:known};
-  status('Terhubung','ok'); notice(); showRoom();
+  status('Terhubung','ok'); notice();
+  if (project && !(doc.profiles ?? []).some(p=>projectKey(p)===projectKey(project))) switchView('umum');
+  else showRoom();
 }
 async function poll() {
   if (!config || busy || pollToken) return;
@@ -657,9 +707,9 @@ function setDrawer(open) {
   $('openSide').setAttribute('aria-expanded',String(open));
   if(open) $('closeSide').focus(); else markSeen();
 }
-function switchRoom(target) {
-  Object.assign(roomDraft(),{text:$('draft').value,profile:$('targetProfile').value});
-  room=target; const draft=drafts.get(room);
+function switchView(target,nextProject=null) {
+  Object.assign(viewDraft(),{text:$('draft').value,profile:$('targetProfile').value});
+  room=target; project=nextProject; const draft=drafts.get(viewKey());
   $('draft').value=draft?.text ?? ''; $('targetProfile').value=draft?.profile ?? '';
   if($('targetProfile').selectedIndex<0) $('targetProfile').selectedIndex=0;
   renderAttachment(); showRoom(true); setDrawer(false);
@@ -685,7 +735,7 @@ async function connect(event) {
     invalidatePoll(); config=next; loadSeen();
     if(changed) {
       for (const draft of drafts.values()) clearAttachment(draft);
-      known=[]; doc=null; room='umum'; drafts.clear(); pendingSkill=null;
+      known=[]; doc=null; room='umum'; project=null; drafts.clear(); pendingSkill=null;
       renderAttachment();
       $('draft').value=''; $('targetProfile').value=''; $('skillForm').reset(); $('addSkill').open=false;
       $('skillError').textContent=''; $('skillFeedback').textContent=''; threadSignature=null;
@@ -708,8 +758,8 @@ async function persist(action,onSuccess,onError,attachment) {
 }
 async function sendChat(event) {
   event.preventDefault();
-  const text=$('draft').value.trim(), target=room, profile=$('targetProfile').value;
-  const draft=roomDraft(), attachment=draft.attachment;
+  const text=$('draft').value.trim(), target=room, key=viewKey(), profile=project ? project.name : $('targetProfile').value;
+  const draft=viewDraft(), attachment=draft.attachment;
   if (busy || !doc || (!text && !attachment) || readOnlyReason()) return;
   const old=draft.action?.message;
   if (!old || old.text!==text || (old.profile||'')!==profile || draft.actionAttachment!==attachment) {
@@ -718,11 +768,11 @@ async function sendChat(event) {
   }
   delete draft.error; renderAttachment();
   await persist(draft.action,()=>{
-    clearAttachment(draft); drafts.delete(target);
-    if(room===target) { $('draft').value=''; renderAttachment(); $('draft').focus(); }
+    clearAttachment(draft); drafts.delete(key);
+    if(viewKey()===key) { $('draft').value=''; renderAttachment(); $('draft').focus(); }
   },err=>{
     draft.error=err.message;
-    if(room===target) renderAttachment();
+    if(viewKey()===key) renderAttachment();
   },attachment);
 }
 async function addSkill(event) {
@@ -745,7 +795,7 @@ function init() {
   for(const el of document.querySelectorAll('[data-icon]')) el.replaceChildren(icon(el.dataset.icon));
   for(const [key,info] of Object.entries(rooms)) {
     const b=elem('button'),badge=elem('span','count'); b.dataset.room=key; b.append(icon(info.icon),info.label,badge);
-    b.addEventListener('click',()=>switchRoom(key)); $('rooms').append(b);
+    b.addEventListener('click',()=>switchView(key)); $('rooms').append(b);
     $('roomGuide').append(elem('li','',info.label+' — '+info.description));
   }
   for (const button of document.querySelectorAll('[data-help]')) button.onclick=()=>{setDrawer(false);$('help').showModal();};
@@ -760,7 +810,7 @@ function init() {
   $('skillForm').onsubmit=addSkill; $('composer').onsubmit=sendChat;
   $('attachImage').onclick=()=>$('imageFile').click();
   $('imageFile').onchange=e=>{selectImage(e.target.files);e.target.value='';};
-  $('removeImage').onclick=()=>{clearAttachment(roomDraft());renderAttachment();updateControls();$('draft').focus();};
+  $('removeImage').onclick=()=>{clearAttachment(viewDraft());renderAttachment();updateControls();$('draft').focus();};
   const main=document.querySelector('main');
   main.ondragover=e=>{
     if (!e.dataTransfer.types.includes('Files')) return;
