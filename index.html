@@ -71,7 +71,7 @@ main{min-width:0;min-height:0;display:flex;flex-direction:column}
 .room-icon{width:31px;height:31px;border-radius:9px;background:#ece6fb;color:#65508e;display:grid;place-items:center;flex:none}
 .notice{background:#fff1ea;color:#823f2d;padding:10px clamp(18px,3.3vw,56px);font-size:.9rem;overflow-wrap:anywhere}
 .stream{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
-.thread{max-width:980px;margin:auto;padding:20px clamp(16px,3.2vw,46px);min-height:100%}
+.thread{max-width:none;margin:0;padding:20px clamp(16px,2.5vw,40px);min-height:100%}
 .thread:has(.empty){display:grid;place-items:center}
 .empty{max-width:350px;text-align:center;padding:28px 8px;color:var(--muted);font-size:.93rem}
 .empty h2{font-size:1.32rem;letter-spacing:-.03em;color:var(--ink);margin:12px 0 5px}
@@ -86,7 +86,7 @@ main{min-width:0;min-height:0;display:flex;flex-direction:column}
 .message.mine{flex-direction:row-reverse}
 .message .avatar{height:31px;width:31px;border-radius:10px;font-size:.73rem}
 .avatar.mint{background:#d2eadf;color:#38674e}
-.msg-body{min-width:0;max-width:min(80%,690px)}
+.msg-body{min-width:0;max-width:min(94%,1250px)}
 .meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.78rem;margin-bottom:4px;color:var(--muted)}
 .mine .meta{justify-content:flex-end}
 .meta strong{color:#4d475b}
@@ -94,11 +94,11 @@ main{min-width:0;min-height:0;display:flex;flex-direction:column}
 .bubble{width:fit-content;padding:10px 14px;background:white;border:1px solid var(--line);border-radius:0 13px 13px;font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .mine .bubble{margin-left:auto;background:#eee9fc;border-color:#ded5f5;border-radius:13px 0 13px 13px}
 .bubble.deleted{font-style:italic;color:var(--muted)}
-.bubble .media{display:block;width:min(340px,100%);max-height:280px;border:0;border-radius:8px;background:#211f30}
-.bubble iframe.media{width:min(340px,49vw);height:auto;aspect-ratio:16/9}
-.bubble video.media{width:min(340px,49vw)}
+.bubble .media{display:block;width:min(640px,100%);max-height:420px;border:0;border-radius:8px;background:#211f30}
+.bubble iframe.media{width:min(720px,80vw);height:auto;aspect-ratio:16/9}
+.bubble video.media{width:min(720px,80vw)}
 .image-button{display:block;max-width:100%;padding:0;cursor:zoom-in}
-.image-button img{display:block;max-width:min(340px,100%);max-height:240px;border-radius:8px}
+.image-button img{display:block;max-width:min(640px,100%);max-height:420px;border-radius:8px}
 .bubble .media,.bubble .image-button+span{margin-top:5px}
 .bubble .image-button+span{display:block}
 .lightbox{width:fit-content;max-width:95vw;background:#211f30}
@@ -116,7 +116,7 @@ main{min-width:0;min-height:0;display:flex;flex-direction:column}
 a{color:#5940af;text-underline-offset:3px}
 
 .compose-wrap{padding:12px clamp(16px,3.3vw,56px) 18px;background:var(--paper)}
-.composer{border:1px solid #d8d4e2;border-radius:16px;background:white;padding:14px 16px 12px;max-width:920px;margin:auto;box-shadow:0 3px 14px #26203506}
+.composer{border:1px solid #d8d4e2;border-radius:16px;background:white;padding:14px 16px 12px;max-width:none;margin:0;box-shadow:0 3px 14px #26203506}
 .composer:focus-within{border-color:#af9ddc}
 .composer textarea{border:0;resize:none;width:100%;height:40px;outline:none;font-size:1rem;color:var(--ink);background:transparent}
 .composer textarea:focus-visible{outline:none}
@@ -130,7 +130,7 @@ a{color:#5940af;text-underline-offset:3px}
 .primary svg.icon,.download svg.icon{width:16px;height:16px}
 .secondary,.download{border:1px solid var(--line);background:white}
 .secondary:hover,.download:hover{background:#f2eff7}
-.hint{max-width:920px;margin:6px auto 0;text-align:right;font-size:.75rem;color:var(--muted)}
+.hint{max-width:none;margin:6px 0 0;text-align:right;font-size:.75rem;color:var(--muted)}
 .readonly{text-align:center;color:var(--muted);padding:15px;border:1px dashed var(--line);border-radius:12px}
 
 dialog{color:var(--ink);width:min(470px,calc(100% - 28px));border:1px solid #dad5e5;border-radius:20px;padding:0;max-height:calc(100dvh - 30px);box-shadow:0 20px 100px #20182c38}
