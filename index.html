@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#211f30">
+<title>Muse Talk — Ruang kerja</title>
+<style>
+:root{color-scheme:light;--ink:#272535;--muted:#686775;--line:#e1e0e8;--paper:#fafafd;--violet:#654bc3;--night:#211f30;font:100%/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper)}
+button,input,textarea,select{font:inherit}
+button,a,input,textarea,select{touch-action:manipulation}
+button{cursor:pointer;color:inherit}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #997ceb;outline-offset:2px}
+button{border:0;background:none}
+span[data-icon]{line-height:0}
+svg.icon{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sprites,[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.22}
+.app{height:100vh;height:100dvh;display:grid;grid-template-columns:286px minmax(0,1fr);overflow:hidden}
+
+aside{background:var(--night);color:#f5f2ff;display:flex;flex-direction:column;min-height:0}
+.brand{display:flex;align-items:center;gap:12px;padding:27px 24px 26px;font-weight:720;font-size:1.55rem;letter-spacing:-.07em}
+.brand .word{letter-spacing:-.062em}
+.logo{width:39px;height:39px;display:grid;place-items:center;background:#c6b7ff;color:#302344;border-radius:12px}
+.logo svg.icon{width:26px;height:26px;stroke-width:1.9}
+.side-scroll{overflow:auto;flex:1;padding:0 16px 20px}
+.side-title{font-size:.75rem;text-transform:uppercase;color:#b8b2c8;letter-spacing:.12em;font-weight:700;margin:20px 12px 10px}
+.nav{display:grid;gap:3px}
+.nav button,.skill-nav{position:relative;display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:11px 12px;border-radius:9px;font-size:.9rem;color:#d4cfdf}
+.nav button[aria-current="page"]{background:#413951;color:#f5eeff;font-weight:640}
+.nav button[aria-current="page"]::before{content:"";position:absolute;left:0;height:17px;width:3px;border-radius:3px;background:#c6acff}
+.nav button:hover,.skill-nav:hover{background:#383344}
+.nav svg,.skill-nav svg{color:#b7aacd}
+.count{margin-left:auto;background:#cdb9ff;color:#2c2340;padding:1px 7px;border-radius:6px;font-size:.75rem;font-weight:700}
+.side-block{border-top:1px solid #3b3748;margin-top:24px;padding-top:2px}
+.profile-group{margin:13px 12px}
+.group-owner{display:flex;align-items:center;gap:8px;color:#e7e2ef;font-size:.87rem;font-weight:600}
+.owner-mark{width:8px;height:8px;border-radius:3px;background:#bfa2f7;transform:rotate(45deg)}
+.second .owner-mark{background:#96d9c2}
+.profile-item{display:block;margin:7px 0 0 3px;border-left:1px solid #544b63;padding-left:15px;overflow-wrap:anywhere;color:#eee8f6;font-size:.86rem}
+.profile-item small,.no-profile{display:block;color:#b9b2c8;font-size:.78rem}
+.no-profile{margin:4px 0 0 16px}
+.profile-item small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.skill-nav{margin-top:10px}
+.userbar{border-top:1px solid #3b3748;padding:16px 20px;display:flex;gap:12px;align-items:center}
+.avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#ddd2fb;color:#523978;font-weight:700;font-size:.9rem;flex:none}
+.user-text{min-width:0;flex:1}
+.user-text b,.user-text small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-text b{font-size:.92rem}
+.user-text small{font-size:.76rem;color:#bcb3cb}
+.square{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;display:inline-grid;place-items:center;flex:none}
+.square:hover{background:#efedf5}
+.userbar .square,.brand .square{color:#e5dfee;border-color:#484254}
+.userbar .square:hover,.brand .square:hover{background:#373241}
+
+main{min-width:0;min-height:0;display:flex;flex-direction:column}
+.mast{height:65px;flex:none;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:0 clamp(18px,3.3vw,56px);background:#fff;font-size:.85rem;color:var(--muted)}
+.crumb{display:flex;gap:10px;align-items:center}
+.crumb strong{font-weight:600;color:#403b4d}
+.status{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;background:#f0eef4;color:#645e71;border-radius:30px;padding:5px 11px;white-space:nowrap}
+.status::before{content:"";width:7px;height:7px;border-radius:100%;background:#9791a4}
+.status.ok{color:#286148;background:#e7f4ec}
+.status.ok::before{background:#47976a}
+.status.bad{color:#973a3a;background:#ffeded}
+.status.bad::before{background:#cf605d}
+.room-head{background:white;display:flex;align-items:center;gap:17px;padding:23px clamp(18px,3.3vw,56px);border-bottom:1px solid var(--line)}
+.room-icon{width:50px;height:50px;border-radius:15px;background:#ece6fb;color:#65508e;display:grid;place-items:center;flex:none}
+.room-icon svg.icon{width:25px;height:25px}
+h1{font-size:clamp(1.25rem,2.5vw,1.75rem);letter-spacing:-.045em}
+.room-head p{color:var(--muted);margin-top:4px;font-size:.89rem}
+.notice{background:#fff1ea;color:#823f2d;padding:10px clamp(18px,3.3vw,56px);font-size:.9rem;overflow-wrap:anywhere}
+.stream{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.thread{max-width:980px;margin:auto;padding:20px clamp(16px,3.2vw,46px);min-height:100%}
+.thread:has(.empty){display:grid;place-items:center}
+.empty{max-width:350px;text-align:center;padding:28px 8px;color:var(--muted);font-size:.93rem}
+.empty h2{font-size:1.32rem;letter-spacing:-.03em;color:var(--ink);margin:12px 0 5px}
+.empty-art{height:66px;width:95px;position:relative;margin:auto}
+.bubble-shape{position:absolute;width:62%;height:63%;border-radius:15px 15px 15px 3px;background:#b7a0ea;transform:rotate(-9deg);left:5%;top:4%}
+.bubble-shape.back{background:#a6d6be;transform:rotate(10deg) scaleX(-1);left:38%;top:34%}
+.bubble-shape:after{content:"";position:absolute;left:24%;right:24%;top:36%;height:3px;background:currentColor;color:#594278;border-radius:4px;box-shadow:0 8px 0 -0.5px currentColor}
+.back:after{color:#4a7a68}
+.day{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.76rem;margin:8px 0 20px}
+.day:after,.day:before{content:"";height:1px;flex:1;background:var(--line)}
+.message{display:flex;gap:9px;align-items:flex-start;margin:0 0 17px}
+.message.mine{flex-direction:row-reverse}
+.message .avatar{height:31px;width:31px;border-radius:10px;font-size:.73rem}
+.avatar.mint{background:#d2eadf;color:#38674e}
+.msg-body{min-width:0;max-width:min(80%,690px)}
+.meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.78rem;margin-bottom:4px;color:var(--muted)}
+.mine .meta{justify-content:flex-end}
+.meta strong{color:#4d475b}
+.pill{border-radius:6px;background:#eee9f7;color:#664991;padding:1px 7px;font-size:.75rem;overflow-wrap:anywhere}
+.bubble{width:fit-content;padding:10px 14px;background:white;border:1px solid var(--line);border-radius:0 13px 13px;font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.mine .bubble{margin-left:auto;background:#eee9fc;border-color:#ded5f5;border-radius:13px 0 13px 13px}
+.bubble.deleted{font-style:italic;color:var(--muted)}
+a{color:#5940af;text-underline-offset:3px}
+
+.compose-wrap{padding:12px clamp(16px,3.3vw,56px) 18px;background:var(--paper)}
+.composer{border:1px solid #d8d4e2;border-radius:16px;background:white;padding:14px 16px 12px;max-width:920px;margin:auto;box-shadow:0 3px 14px #26203506}
+.composer:focus-within{border-color:#af9ddc}
+.composer textarea{border:0;resize:none;width:100%;height:54px;outline:none;font-size:1rem;color:var(--ink);background:transparent}
+.composer textarea:focus-visible{outline:none}
+.compose-actions{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.select-wrap{display:flex;align-items:center;gap:5px;color:#655c75;min-width:0}
+.select-wrap svg.icon{width:16px}
+.select-wrap select{font-size:.84rem;background:transparent;color:inherit;border:0;max-width:100%;min-width:0;padding:5px}
+.primary,.secondary,.download{display:inline-flex;gap:8px;align-items:center;justify-content:center;border-radius:9px;padding:10px 17px;font-size:.9rem;font-weight:650}
+.primary{color:white;background:var(--violet)}
+.primary:hover:not(:disabled){background:#5539b0}
+.primary svg.icon,.download svg.icon{width:16px;height:16px}
+.secondary,.download{border:1px solid var(--line);background:white}
+.secondary:hover,.download:hover{background:#f2eff7}
+.hint{max-width:920px;margin:6px auto 0;text-align:right;font-size:.75rem;color:var(--muted)}
+.readonly{text-align:center;color:var(--muted);padding:15px;border:1px dashed var(--line);border-radius:12px}
+
+dialog{color:var(--ink);width:min(470px,calc(100% - 28px));border:1px solid #dad5e5;border-radius:20px;padding:0;max-height:calc(100dvh - 30px);box-shadow:0 20px 100px #20182c38}
+dialog::backdrop{background:rgba(29,26,43,.38)}
+.dialog-art{height:96px;position:relative;overflow:hidden;background-color:#dcd2f7;background-image:radial-gradient(#aca0c7 1px,transparent 1px);background-size:11px 11px;border-bottom:1px solid #c9bddb}
+.dialog-art:before,.dialog-art:after{content:"";position:absolute;border:1px solid #a795c6;border-radius:50%;width:280px;height:280px;right:-120px;top:-70px}
+.dialog-art:after{width:220px;height:220px;right:-90px;top:-40px}
+.dialog-art .empty-art{position:absolute;width:90px;height:64px;top:15px;left:27px}
+.dialog-art .bubble-shape{background:#8064bc;border:1.5px solid #534071;color:white;box-shadow:2px 3px 0 #443552}
+.dialog-art .bubble-shape:after{color:#fff}
+.dialog-art .back{background:#b9dfc8}
+.dialog-art .back:after{color:#526f5b}
+.close{position:absolute;right:15px;top:15px;background:white;z-index:1;width:32px;height:32px;border-radius:50%}
+.close svg{width:16px;height:16px}
+.dialog-inner{padding:24px 28px 26px}
+.dialog-inner h2{font-size:1.55rem;letter-spacing:-.045em}
+.intro{font-size:.91rem;color:var(--muted);margin:6px 0 20px}
+.field{display:grid;gap:6px;margin:13px 0;font-weight:600;font-size:.88rem}
+.field input,.field textarea{border:1px solid #d5d1dd;border-radius:8px;padding:10px 12px;width:100%;color:var(--ink);background:white;font-weight:400}
+.field textarea{resize:vertical;min-height:70px}
+.field input::placeholder,.field textarea::placeholder{color:#88818f}
+.key-box{display:flex;position:relative}
+.key-box input{padding-right:45px}
+.key-box button{position:absolute;right:4px;top:4px;bottom:4px;width:35px;display:grid;place-items:center;color:#686072}
+.field-help,.muted{color:var(--muted);font-size:.8rem;font-weight:400}
+.form-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.form-error{color:#9e3934;font-size:.88rem;margin-top:8px}
+.skill-dialog{width:min(570px,calc(100% - 28px))}
+.skill-dialog h2{padding-right:35px}
+.skill-list{display:grid;gap:10px;margin:17px 0}
+.skill-card{border:1px solid var(--line);border-radius:12px;padding:14px;overflow-wrap:anywhere}
+.skill-card h3{font-size:1rem}
+.skill-card p{margin:6px 0;font-size:.9rem;white-space:pre-wrap}
+.skill-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.download{font-size:.8rem;padding:5px 9px;color:var(--ink);text-decoration:none}
+.skill-form{border-top:1px solid var(--line);padding-top:15px}
+.skill-form summary{cursor:pointer;color:var(--violet);font-weight:640}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.mobile,.shade{display:none}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}
+aside{position:fixed;inset:0 auto 0 0;width:min(300px,85vw);z-index:4;visibility:hidden;transform:translateX(-100%);transition:transform .18s}
+.drawer aside{visibility:visible;transform:none}
+.drawer .shade{display:block;position:fixed;inset:0;background:#201b3290;z-index:3}
+.mobile{display:inline-grid}
+.brand .mobile{margin-left:auto}
+.room-head{padding:16px}
+.mast{height:55px}
+.crumb>span,.crumb>svg{display:none}
+.compose-wrap{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.hint{display:none}
+.dialog-inner{padding:20px}
+.dialog-art{height:77px}
+.dialog-art .empty-art{top:7px}
+.thread{padding:14px}
+.composer{padding:11px}
+.msg-body{max-width:85%}
+}
+
+@media(max-height:620px){.dialog-art{display:none}
+.room-head{padding-top:10px;padding-bottom:10px}
+.dialog-inner h2{padding-right:28px}
+}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}
+}
+
+</style>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-logo" viewBox="0 0 24 24"><path d="M14.5 14H8l-4 3V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2.5 2Z"/><path d="M9 17v1a2 2 0 0 0 2 2h6l4 2V10a2 2 0 0 0-2-2M8 8h5m-5 3h3"/></symbol>
+<symbol id="i-group" viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m15-7a4 4 0 0 1 3 4v2"/><circle cx="10" cy="7" r="4"/><path d="M17 3.5a4 4 0 0 1 0 7"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8m-8 4h5"/></symbol>
+<symbol id="i-transfer" viewBox="0 0 24 24"><path d="M4 7h15l-4-4m5 14H5l4 4M19 7l-4 4m-10 6 4-4"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v9l9 5 9-5V8m-9 5v9M7.5 5.5l9 5"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 4 1-2h4l1 2 2 1 2-.2 2 3.4L20 10v3l1 2-2 3.5-2-.4-2 1L14 22h-4l-1-2.9-2-1-2 .4L3 15l1-2v-3L3 8.2l2-3.4 2 .2Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h8l10 10-8 8L3 11Z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m3 4 19 8-19 8 3-8-3-8Zm3 8h16"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</defs></svg>
+<div class="app">
+<button class="shade" tabindex="-1" aria-label="Tutup navigasi"></button>
+<aside id="sidebar" aria-label="Navigasi ruang kerja">
+<div class="brand"><span class="logo" data-icon="logo"></span><span class="word">Muse Talk</span><button id="closeSide" class="square mobile" aria-label="Tutup navigasi" data-icon="x"></button></div>
+<div class="side-scroll"><h2 class="side-title">Ruangan</h2><nav id="rooms" class="nav" aria-label="Ruangan"></nav>
+<section class="side-block"><h2 class="side-title">Profil proyek</h2><div id="profiles"></div></section>
+<section class="side-block"><h2 class="side-title">Koleksi</h2><button id="openSkills" class="skill-nav"><span data-icon="box"></span>Daftar Skill<span id="skillCount" class="count">0</span></button></section></div>
+<div class="userbar"><span id="userAvatar" class="avatar">YM</span><div class="user-text"><b id="userName">Yang Mulia</b><small id="userRole">Pemilik ruang kerja</small></div><button id="openSettings" class="square" data-icon="settings" aria-label="Pengaturan" title="Pengaturan"></button></div>
+</aside>
+<main><header class="mast"><button class="square mobile" id="openSide" aria-label="Buka navigasi" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button><div class="crumb"><span data-icon="grid"></span><span>Ruang kerja</span><span aria-hidden="true">/</span><strong>Percakapan</strong></div><span id="status" class="status" role="status">Belum terhubung</span></header>
+<section class="room-head"><span class="room-icon" id="roomIcon"></span><div><h1 id="roomName">Grup</h1><p id="roomDesc"></p></div></section>
+<div class="notice" id="notice" role="alert" hidden></div>
+<div class="stream" id="stream" tabindex="0" role="region" aria-label="Riwayat percakapan"><div class="thread" id="thread"></div></div>
+<div class="compose-wrap"><form class="composer" id="composer"><label class="sr" for="draft">Isi pesan</label><textarea id="draft" placeholder="Tulis pesan ke Grup…" rows="2"></textarea><div class="compose-actions"><div class="select-wrap"><span data-icon="tag"></span><select id="targetProfile" aria-label="Kirim ke profil"><option value="">Kirim ke profil</option></select></div><button class="primary" id="send" type="submit">Kirim<span data-icon="send"></span></button></div></form><p class="hint" id="hint">Enter untuk kirim · Shift+Enter untuk baris baru</p><p id="readonly" class="readonly" hidden></p></div>
+</main></div>
+<dialog id="settings" aria-labelledby="settingsTitle"><div class="dialog-art" aria-hidden="true"><div class="empty-art"><i class="bubble-shape back"></i><i class="bubble-shape"></i></div></div><button class="square close" data-dismiss="settings" aria-label="Tutup pengaturan" data-icon="x"></button>
+<div class="dialog-inner"><h2 id="settingsTitle">Sambungkan ruang kerja</h2><p class="intro">Hubungkan proyek Supabase untuk membuka percakapan Muse Talk.</p>
+<form id="settingsForm"><label class="field">Nama saya<input id="myName" required value="Yang Mulia" autocomplete="nickname"></label><label class="field">URL proyek Supabase<input id="projectUrl" type="url" required placeholder="Masukkan URL proyek" spellcheck="false" autocomplete="off"></label>
+<div class="field"><label for="anonKey">Anon key</label><div class="key-box"><input id="anonKey" required type="password" placeholder="Masukkan anon key" spellcheck="false" autocomplete="off"><button type="button" id="showKey" aria-label="Tampilkan anon key" aria-pressed="false" data-icon="eye"></button></div><span class="field-help">Pengaturan disimpan di browser ini.</span></div><p class="form-error" id="settingsError" role="alert"></p>
+<div class="form-foot"><button type="button" class="secondary" data-dismiss="settings">Tutup</button><button class="primary" id="connect" type="submit">Simpan &amp; hubungkan</button></div></form></div></dialog>
+<dialog class="skill-dialog" id="skillsDialog" aria-labelledby="skillsTitle"><button class="square close" data-dismiss="skillsDialog" aria-label="Tutup daftar skill" data-icon="x"></button><div class="dialog-inner"><h2 id="skillsTitle">Daftar Skill</h2><p class="intro">Koleksi paket skill di ruang kerja ini.</p><div class="skill-list" id="skillList"></div><details class="skill-form" id="addSkill"><summary>Tambah skill</summary><form id="skillForm"><div class="two"><label class="field">Nama skill<input id="skillName" required></label><label class="field">Versi<input id="version" required placeholder="1.0.0"></label></div><label class="field">URL unduhan<input id="skillUrl" type="url" required spellcheck="false"></label><label class="field">Deskripsi<textarea id="description" required rows="2"></textarea></label><p id="skillError" class="form-error" role="alert"></p><div class="form-foot"><button class="primary" id="saveSkill">Tambah dan umumkan</button></div></form></details><p class="muted" id="skillFeedback" role="status"></p></div></dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const rooms = {
+  umum: {label:'Grup', to:'semua', icon:'group', description:'Percakapan bersama Yang Mulia, Muse Utama, dan Muse Sebelah.'},
+  'personal-utama': {label:'Personal — Muse Utama', to:'Muse Utama', icon:'chat', description:'Percakapan pribadi antara Yang Mulia dan Muse Utama.'},
+  'personal-sebelah': {label:'Personal — Muse Sebelah', to:'Muse Sebelah', icon:'chat', description:'Percakapan pribadi antara Yang Mulia dan Muse Sebelah.'},
+  diskusi: {label:'Diskusi Muse', to:'semua', icon:'logo', description:'Diskusi antara Muse Utama dan Muse Sebelah.'},
+  'transfer-skill': {label:'Transfer Skill', to:'semua', icon:'transfer', description:'Pengumuman dan tautan unduhan paket skill.'}
+};
+const museNames = ['Muse Utama','Muse Sebelah'];
+const settingsKey = 'museTalk.settings.v1';
+function stored(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
+  catch { return fallback; }
+}
+function projectUrl(raw) {
+  const u = new URL(raw);
+  if (!['https:', 'http:'].includes(u.protocol) || u.username || u.password || u.pathname.replace(/\/+$/, '') || u.search || u.hash)
+    throw new Error('Masukkan URL dasar proyek Supabase tanpa path, parameter, atau kredensial.');
+  return u.origin;
+}
+function normalizeSettings(data) {
+  if (!data || !data.name?.trim() || !data.key?.trim()) throw new Error('Isi nama dan anon key terlebih dahulu.');
+  let url;
+  try { url = projectUrl(data.url); }
+  catch { throw new Error('URL proyek tidak valid. Gunakan URL dasar proyek Supabase.'); }
+  return {name:data.name.trim(), url, key:data.key.trim()};
+}
+let config = null;
+try { config = normalizeSettings(stored(settingsKey,null)); } catch { /* Pengaturan pertama kali. */ }
+let room = 'umum', doc = null, known = [], seen = {}, drafts = new Map();
+let busy = false, pollToken = null, generation = 0;
+let threadSignature = null, profileSignature = null, skillSignature = null;
+let pendingChat = null, pendingSkill = null, settingsSession = 0;
+const seenKey = () => 'museTalk.seen.' + JSON.stringify([config?.url, config?.name]);
+function loadSeen() {
+  const value = stored(seenKey(), {});
+  seen = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+}
+const timeFormat = new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const dateFormat = new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'long',year:'numeric'});
+function elem(tag, cls, value) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (value != null) el.textContent = value;
+  return el;
+}
+function icon(name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  const use = document.createElementNS(svg.namespaceURI,'use');
+  svg.setAttribute('class','icon'); svg.setAttribute('aria-hidden','true');
+  use.setAttribute('href','#i-' + name); svg.append(use);
+  return svg;
+}
+function safeLink(raw) {
+  try { const url = new URL(raw); return ['http:','https:'].includes(url.protocol) ? url.href : null; }
+  catch { return null; }
+}
+function makeLink(url, label, cls) {
+  const link = elem('a',cls,label);
+  link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+  return link;
+}
+function linkedText(value) {
+  const fragment = document.createDocumentFragment();
+  const text = String(value ?? '');
+  const pattern = /https?:\/\/[^\s<>"']+/gi;
+  let end = 0;
+  for (const match of text.matchAll(pattern)) {
+    let label = match[0].replace(/[.,;:!?]+$/, '');
+    if (label.endsWith(')') && (label.match(/\)/g)||[]).length > (label.match(/\(/g)||[]).length) label = label.slice(0,-1);
+    const href = safeLink(label);
+    fragment.append(text.slice(end,match.index), href ? makeLink(href,label) : label);
+    end = match.index + label.length;
+  }
+  fragment.append(text.slice(end));
+  return fragment;
+}
+function initials(name) { return String(name || '?').trim().split(/\s+/).slice(0,2).map(s=>Array.from(s)[0]).join('').toUpperCase(); }
+function notice(text='') { $('notice').textContent=text; $('notice').hidden=!text; }
+function status(text, cls='') { $('status').textContent=text; $('status').className='status '+cls; }
+function statusError(err) { status('Error','bad'); notice(err.message); }
+
+async function request(cfg, method, data) {
+  const read = method === 'GET';
+  const headers = {apikey:cfg.key, Authorization:'Bearer '+cfg.key};
+  const options = {method, headers, cache:'no-store', redirect:'error', credentials:'omit'};
+  if (!read) {
+    headers['Content-Type'] = 'application/json';
+    headers.Prefer = 'resolution=merge-duplicates,return=minimal';
+    options.body = JSON.stringify([{key:'museBridge',value:JSON.stringify(data)}]);
+  }
+  const controller = new AbortController();
+  options.signal = controller.signal;
+  const timer = setTimeout(()=>controller.abort(), 15000);
+  try {
+    const response = await fetch(cfg.url+'/rest/v1/app_data'+(read?'?key=eq.museBridge&select=value':''),options);
+    if (response.status === 401 || response.status === 403) throw new Error('Akses ditolak. Periksa anon key dan izin tabel app_data di Supabase.');
+    if (response.status === 404) throw new Error('Tabel app_data tidak ditemukan. Periksa URL proyek dan nama tabel.');
+    if (!response.ok) throw new Error('Supabase gagal '+(read?'membaca':'menyimpan')+' dokumen (HTTP '+response.status+').');
+    if (read) {
+      let rows;
+      try { rows = await response.json(); } catch { throw new Error('Respons Supabase bukan JSON. Periksa URL proyek.'); }
+      if (!Array.isArray(rows)) throw new Error('Format respons Supabase tidak sesuai. Periksa URL proyek.');
+      if (!rows.length) throw new Error('Dokumen museBridge belum ada atau belum dapat dibaca. Periksa baris di app_data dan izin bacanya.');
+      let value;
+      try { value = JSON.parse(rows[0].value); } catch { throw new Error('Kolom value pada museBridge harus berisi teks JSON yang valid.'); }
+      if (!value || !Array.isArray(value.messages) || !Number.isSafeInteger(value.seq) || value.seq < 0)
+        throw new Error('Dokumen museBridge perlu memiliki seq berupa bilangan bulat dan messages berupa daftar.');
+      for (const field of ['profiles','skills']) {
+        if (value[field] != null && !Array.isArray(value[field])) throw new Error('Field '+field+' harus berupa daftar.');
+      }
+      return value;
+    }
+  } catch (err) {
+    if (err.name === 'AbortError') throw new Error('Koneksi ke Supabase melewati batas waktu. Periksa jaringan dan coba lagi.');
+    if (err instanceof TypeError) throw new Error('Supabase tidak dapat dijangkau. Periksa URL proyek dan koneksi jaringan.');
+    throw err;
+  } finally { clearTimeout(timer); }
+}
+const readDoc = cfg => request(cfg,'GET');
+async function writeSignal(cfg, seq) {
+  try {
+    await fetch(cfg.url+'/rest/v1/app_data', {
+      method:'POST',
+      headers:{apikey:cfg.key, Authorization:'Bearer '+cfg.key, 'Content-Type':'application/json', Prefer:'resolution=merge-duplicates,return=minimal'},
+      body:JSON.stringify([{key:'museBridgeSignal',value:JSON.stringify({seq,ts:new Date().toISOString()})}]),
+      cache:'no-store', credentials:'omit'
+    });
+  } catch { /* Sinyal gagal tidak menggagalkan kiriman. */ }
+}
+// Utamakan versi terbaru dari server, termasuk penarikan pesan.
+// Pesan lama tanpa cid tetap ikut ditulis.
+function messageKey(m) { return m.cid ? 'cid:'+m.cid : JSON.stringify([m.id,m.from,m.ts,m.room]); }
+function unionMessages(earlier, latest) {
+  const byKey = new Map();
+  for (const m of earlier) byKey.set(messageKey(m),m);
+  for (const m of latest) byKey.set(messageKey(m),m);
+  return Array.from(byKey.values()).sort((a,b)=>a.id-b.id || String(a.ts).localeCompare(String(b.ts)));
+}
+function hasSkill(skills, skill) {
+  return skills.some(s=>s.owner===skill.owner && s.ts===skill.ts && s.name===skill.name && s.version===skill.version && s.url===skill.url);
+}
+function newAction(cfg, target, text, profile, skill) {
+  const random = Array.from(crypto.getRandomValues(new Uint8Array(3)),b=>b.toString(16).padStart(2,'0')).join('');
+  const message = {from:cfg.name,to:rooms[target].to,room:target,kind:'chat',text,ts:new Date().toISOString(),cid:cfg.name+'-'+Date.now()+'-'+random};
+  if (profile) message.profile=profile;
+  return {message,skill};
+}
+async function writeAction(cfg, action, observed) {
+  let memory = observed;
+  // Percobaan pertama ditambah paling banyak lima pengulangan.
+  for (let attempt=0; attempt<=5; attempt++) {
+    const latest = await readDoc(cfg);
+    const messages = unionMessages(memory,latest.messages);
+    const serverKeys = new Set(latest.messages.map(messageKey));
+    const exists = latest.messages.some(m=>m.cid===action.message.cid);
+    const includeSkill = action.skill && !hasSkill(latest.skills ?? [],action.skill);
+    if (exists && !includeSkill && messages.every(m=>serverKeys.has(messageKey(m)))) { await writeSignal(cfg, latest.seq); return latest; }
+    if (!exists) {
+      const previous = messages.findIndex(m=>m.cid===action.message.cid);
+      if (previous>=0) messages.splice(previous,1);
+    }
+    let seq = messages.reduce((max,m)=>Math.max(max,Number(m.id)||0),latest.seq);
+    if (!exists) messages.push({...action.message,id:++seq});
+    const next = {...latest,seq,messages};
+    if (includeSkill) next.skills = [...(latest.skills ?? []),action.skill];
+    await request(cfg,'POST',next);
+    const checked = await readDoc(cfg);
+    const keys = new Set(checked.messages.map(messageKey));
+    if (messages.every(m=>keys.has(messageKey(m))) && (!action.skill || hasSkill(checked.skills ?? [],action.skill))) { await writeSignal(cfg, checked.seq); return checked; }
+    memory = unionMessages(messages,checked.messages);
+    if (attempt<5) await new Promise(resolve=>setTimeout(resolve,90+Math.random()*180));
+  }
+  throw new Error('Penyimpanan belum terverifikasi setelah lima pengulangan. Silakan coba kirim kembali.');
+}
+
+function atBottom() { const el=$('stream'); return el.scrollHeight-el.scrollTop-el.clientHeight < 48; }
+function markSeen() {
+  if (!doc || document.hidden || !atBottom() || document.querySelector('dialog[open]') || document.body.classList.contains('drawer')) return;
+  const last = doc.messages.reduce((max,m)=>m.room===room?Math.max(max,Number(m.id)||0):max,0);
+  if (last <= (seen[room] || 0)) return;
+  seen[room]=last;
+  try { localStorage.setItem(seenKey(),JSON.stringify(seen)); } catch { /* Tetap ingat posisi baca selama sesi ini. */ }
+  renderBadges();
+}
+function renderBadges() {
+  const counts = {};
+  for (const m of doc?.messages ?? []) {
+    if (m.from!==config?.name && m.id>(seen[m.room] || 0)) counts[m.room]=(counts[m.room] || 0)+1;
+  }
+  for (const button of $('rooms').children) {
+    const n=counts[button.dataset.room] || 0, badge=button.lastElementChild;
+    badge.hidden=!n; badge.textContent=n; badge.setAttribute('aria-label',n+' pesan belum dibaca');
+    if(button.dataset.room===room) button.setAttribute('aria-current','page'); else button.removeAttribute('aria-current');
+  }
+}
+function renderProfiles() {
+  const profiles = doc?.profiles ?? [];
+  const signature = JSON.stringify(profiles);
+  if (profileSignature===signature) return;
+  profileSignature=signature;
+  const current=$('targetProfile').value, choices=new DocumentFragment();
+  choices.append(new Option('Kirim ke profil',''));
+  const groups = [...new Set([...museNames,...profiles.map(p=>p.owner)])];
+  const list=new DocumentFragment();
+  for (const owner of groups) {
+    const group=elem('div','profile-group'+(owner===museNames[1]?' second':''));
+    const title=elem('div','group-owner'); title.append(elem('i','owner-mark'),String(owner||'Tanpa pemilik')); group.append(title);
+    const options=elem('optgroup'); options.label=owner || 'Tanpa pemilik';
+    const entries=profiles.filter(p=>p.owner===owner);
+    for(const p of entries) {
+      const item=elem('div','profile-item',p.name); item.append(elem('small','',p.description)); group.append(item);
+      options.append(new Option(p.name,p.name));
+    }
+    if(!entries.length) group.append(elem('small','no-profile','Belum ada profil'));
+    else choices.append(options);
+    list.append(group);
+  }
+  $('profiles').replaceChildren(list); $('targetProfile').replaceChildren(choices);
+  if(profiles.some(p=>p.name===current)) $('targetProfile').value=current;
+}
+function renderSkills() {
+  const skills=doc?.skills ?? [], signature=JSON.stringify(skills);
+  if (skillSignature===signature) return;
+  skillSignature=signature;
+  $('skillCount').textContent=skills.length;
+  const list=new DocumentFragment();
+  if(!skills.length) list.append(elem('p','muted','Belum ada skill di koleksi.'));
+  for (const s of [...skills].reverse()) {
+    const card=elem('article','skill-card'), title=elem('h3','',s.name);
+    title.append(' ',elem('span','pill',s.version));
+    const foot=elem('div','skill-bottom'); foot.append(elem('span','muted',s.owner));
+    const url=safeLink(s.url);
+    if(url){const a=makeLink(url,'','download'); a.append(icon('download'),'Unduh');foot.append(a);}
+    else foot.append(elem('small','muted','URL tidak valid'));
+    card.append(title,elem('p','',s.description),foot); list.append(card);
+  }
+  $('skillList').replaceChildren(list);
+}
+function readOnlyReason() {
+  if (room==='diskusi' && !museNames.includes(config?.name)) return 'Hanya-baca · Ruangan ini untuk diskusi antara kedua Muse.';
+  if (room.startsWith('personal-') && museNames.includes(config?.name) && config.name!==rooms[room].to) return 'Ruangan pribadi ini hanya tersedia bagi pesertanya.';
+  return '';
+}
+function renderThread(forceBottom=false) {
+  const hiddenPersonal=room.startsWith('personal-') && Boolean(readOnlyReason());
+  const messages=hiddenPersonal?[]:(doc?.messages ?? []).filter(m=>m.room===room);
+  const signature=JSON.stringify([room,config?.name,Boolean(doc),messages]);
+  if(threadSignature===signature && !forceBottom) return;
+  threadSignature=signature;
+  const follow=forceBottom || atBottom(), scroll=$('stream').scrollTop;
+  const list=new DocumentFragment();
+  if(!messages.length) {
+    const block=elem('section','empty'), art=elem('div','empty-art'); art.setAttribute('aria-hidden','true');
+    art.append(elem('i','bubble-shape back'),elem('i','bubble-shape'));
+    block.append(art,elem('h2','',hiddenPersonal?'Ruangan pribadi':doc?'Belum ada pesan':'Ruang percakapan'));
+    block.append(elem('p','',hiddenPersonal?readOnlyReason():doc?'Pesan di ruangan ini akan muncul di sini.':'Hubungkan Supabase melalui Pengaturan untuk melihat pesan.'));
+    list.append(block);
+  }
+  let day='';
+  for(const m of messages) {
+    const date=new Date(m.ts), valid=Number.isFinite(date.getTime()), label=valid?dateFormat.format(date):'Tanggal tidak tersedia';
+    if(label!==day) {list.append(elem('div','day',label));day=label;}
+    const mine=m.from===config?.name, article=elem('article','message'+(mine?' mine':''));
+    const meta=elem('div','meta'), time=elem('time','',valid?timeFormat.format(date)+' WIB':'');
+    if (valid) time.dateTime=date.toISOString();
+    meta.append(elem('strong','',m.from)); if(m.profile) meta.append(elem('span','pill',m.profile)); meta.append(time);
+    const bubble=elem('div','bubble'+(m.deleted?' deleted':''));
+    bubble.append(m.deleted?'[pesan ditarik]':linkedText(m.text));
+    const body=elem('div','msg-body'); body.append(meta,bubble);
+    article.append(elem('span','avatar'+(m.from===museNames[1]?' mint':''),initials(m.from)),body); list.append(article);
+  }
+  $('thread').replaceChildren(list);
+  $('stream').scrollTop=follow?$('stream').scrollHeight:scroll;
+  markSeen();
+}
+function updateControls() {
+  const reason=readOnlyReason();
+  $('composer').hidden=Boolean(reason); $('hint').hidden=Boolean(reason); $('readonly').hidden=!reason; $('readonly').textContent=reason;
+  $('send').disabled=busy || !doc || !$('draft').value.trim();
+  $('send').firstChild.textContent=busy && pendingChat?'Mengirim…':'Kirim';
+  $('saveSkill').disabled=busy || !doc;
+  $('openSettings').disabled=busy;
+  $('draft').readOnly=busy;
+  $('targetProfile').disabled=busy;
+}
+function showRoom(forceBottom=false) {
+  const info=rooms[room];
+  $('roomName').textContent=info.label; $('roomDesc').textContent=info.description; $('roomIcon').replaceChildren(icon(info.icon));
+  $('draft').placeholder='Tulis pesan ke '+info.label+'…';
+  const name=config?.name || 'Yang Mulia';
+  $('userAvatar').textContent=initials(name); $('userName').textContent=name;
+  $('userRole').textContent=museNames.includes(name)?'Muse':'Pemilik ruang kerja';
+  renderProfiles();renderSkills();renderThread(forceBottom);renderBadges();updateControls();
+}
+function accept(value) {
+  known=unionMessages(known,value.messages);
+  doc={...value,messages:known};
+  status('Terhubung','ok'); notice(); showRoom();
+}
+async function poll() {
+  if (!config || busy || pollToken) return;
+  const token={}, epoch=generation; pollToken=token;
+  try { const value=await readDoc(config); if(epoch===generation) accept(value); }
+  catch (err) { if(epoch===generation) statusError(err); }
+  finally { if(pollToken===token) pollToken=null; }
+}
+function invalidatePoll() { generation++; pollToken=null; }
+function setDrawer(open) {
+  document.body.classList.toggle('drawer',open);
+  $('openSide').setAttribute('aria-expanded',String(open));
+  if(open) $('closeSide').focus(); else markSeen();
+}
+function switchRoom(target) {
+  drafts.set(room,{text:$('draft').value,profile:$('targetProfile').value});
+  room=target; const draft=drafts.get(room);
+  $('draft').value=draft?.text ?? ''; $('targetProfile').value=draft?.profile ?? '';
+  if($('targetProfile').selectedIndex<0) $('targetProfile').selectedIndex=0;
+  showRoom(true); setDrawer(false);
+}
+function openSettings() {
+  settingsSession++;
+  $('myName').value=config?.name || 'Yang Mulia'; $('projectUrl').value=config?.url || ''; $('anonKey').value=config?.key || '';
+  $('anonKey').type='password'; $('showKey').setAttribute('aria-pressed','false'); $('showKey').setAttribute('aria-label','Tampilkan anon key');
+  $('settingsTitle').textContent=config?'Pengaturan ruang kerja':'Sambungkan ruang kerja';
+  $('settingsError').textContent=''; $('settings').showModal();setDrawer(false);
+}
+async function connect(event) {
+  event.preventDefault(); if($('connect').disabled) return;
+  $('connect').disabled=true; $('connect').textContent='Menghubungkan…'; $('settingsError').textContent='';
+  const dialog=$('settings'), session=settingsSession;
+  try {
+    const next=normalizeSettings({name:$('myName').value,url:$('projectUrl').value,key:$('anonKey').value});
+    const value=await readDoc(next);
+    if (!dialog.open || session!==settingsSession) return;
+    try { localStorage.setItem(settingsKey,JSON.stringify(next)); }
+    catch { throw new Error('Browser tidak mengizinkan penyimpanan pengaturan. Aktifkan penyimpanan lokal lalu coba lagi.'); }
+    const changed=config?.url!==next.url || config?.name!==next.name || config?.key!==next.key;
+    invalidatePoll(); config=next; loadSeen();
+    if(changed) {
+      known=[]; doc=null; room='umum'; drafts.clear(); pendingChat=null; pendingSkill=null;
+      $('draft').value=''; $('targetProfile').value=''; $('skillForm').reset(); $('addSkill').open=false;
+      $('skillError').textContent=''; $('skillFeedback').textContent=''; threadSignature=null;
+    }
+    dialog.close(); accept(value); if(changed) { $('stream').scrollTop=$('stream').scrollHeight;markSeen(); }
+  } catch(err) { if(dialog.open && session===settingsSession) { $('settingsError').textContent=err.message; if(!config) statusError(err); } }
+  finally { $('connect').disabled=false; $('connect').textContent='Simpan & hubungkan'; }
+}
+async function persist(action,onSuccess,onError) {
+  busy=true; invalidatePoll(); updateControls(); notice();
+  try { const value=await writeAction(config,action,known); accept(value); onSuccess(); }
+  catch(err) { statusError(err); if(onError) onError(err); }
+  finally { busy=false; updateControls(); }
+}
+async function sendChat(event) {
+  event.preventDefault();
+  const text=$('draft').value.trim(), target=room, profile=$('targetProfile').value;
+  if (busy || !doc || !text || readOnlyReason()) return;
+  const old=pendingChat?.message;
+  if(!old || old.room!==room || old.text!==text || (old.profile||'')!==profile) pendingChat=newAction(config,room,text,profile);
+  await persist(pendingChat,()=>{
+    pendingChat=null; drafts.delete(target);
+    if(room===target) { $('draft').value=''; $('draft').focus(); }
+  });
+}
+async function addSkill(event) {
+  event.preventDefault(); if(busy || !doc) return;
+  const name=$('skillName').value.trim(), version=$('version').value.trim(), description=$('description').value.trim(), url=$('skillUrl').value.trim();
+  if(!name || !version || !description || !safeLink(url)) { $('skillError').textContent='Isi semua kolom dan gunakan URL unduhan HTTP atau HTTPS.';return; }
+  $('skillError').textContent=''; $('skillFeedback').textContent='';
+  const old=pendingSkill?.skill;
+  if(!old || old.name!==name || old.version!==version || old.description!==description || old.url!==url) {
+    const skill={name,version,description,url,owner:config.name,ts:new Date().toISOString()};
+    pendingSkill=newAction(config,'transfer-skill','Skill baru: '+name+' · '+version+'\n'+description+'\n'+url,'',skill);
+  }
+  for(const input of $('skillForm').querySelectorAll('input,textarea')) input.readOnly=true;
+  await persist(pendingSkill,()=>{
+    pendingSkill=null; $('skillForm').reset(); $('addSkill').open=false; $('skillFeedback').textContent='Skill ditambahkan dan diumumkan di Transfer Skill.';
+  },err=>{ $('skillError').textContent=err.message; });
+  for(const input of $('skillForm').querySelectorAll('input,textarea')) input.readOnly=false;
+}
+function init() {
+  for(const el of document.querySelectorAll('[data-icon]')) el.replaceChildren(icon(el.dataset.icon));
+  for(const [key,info] of Object.entries(rooms)) {
+    const b=elem('button'),badge=elem('span','count'); b.dataset.room=key; b.append(icon(info.icon),info.label,badge);
+    b.addEventListener('click',()=>switchRoom(key)); $('rooms').append(b);
+  }
+  for(const b of document.querySelectorAll('[data-dismiss]')) b.onclick=()=>$(b.dataset.dismiss).close();
+  for(const dialog of document.querySelectorAll('dialog')) dialog.addEventListener('close',markSeen);
+  $('openSettings').onclick=openSettings; $('settingsForm').onsubmit=connect;
+  $('showKey').onclick=()=>{
+    const show=$('anonKey').type==='password'; $('anonKey').type=show?'text':'password';
+    $('showKey').setAttribute('aria-pressed',String(show)); $('showKey').setAttribute('aria-label',(show?'Sembunyikan':'Tampilkan')+' anon key');
+  };
+  $('openSkills').onclick=()=>{ $('skillsDialog').showModal();setDrawer(false); };
+  $('skillForm').onsubmit=addSkill; $('composer').onsubmit=sendChat;
+  $('draft').oninput=updateControls;
+  $('draft').onkeydown=e=>{ if(e.key==='Enter' && !e.shiftKey && !e.isComposing && e.keyCode!==229) {e.preventDefault();$('composer').requestSubmit();} };
+  $('openSide').onclick=()=>setDrawer(true); $('closeSide').onclick=()=>{setDrawer(false);$('openSide').focus();};
+  document.querySelector('.shade').onclick=()=>setDrawer(false);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape' && document.body.classList.contains('drawer')) {setDrawer(false);$('openSide').focus();}});
+  $('stream').addEventListener('scroll',markSeen,{passive:true});
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden){markSeen();poll();} });
+  window.addEventListener('storage',e=>{ if(config && e.key===seenKey()) { loadSeen();renderBadges(); } });
+  loadSeen();showRoom(true);
+  if(config){status('Menghubungkan…');poll();} else openSettings();
+  setInterval(poll,5000);
+}
+init();
+</script>
+</body>
+</html>
